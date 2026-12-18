@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Dev Runner | Interactive Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Top Right Always-Visible Classic View Toggle -->
+        <button id="openPortfolioBtn" class="btn-outline top-right-btn">
+            📄 Classic Portfolio
+        </button>
+
+        <!-- Live HUD (Visible while playing) -->
+        <div id="hud" class="hidden">
+            <div class="hud-stats">
+                <div class="stat-box">SCORE: <span id="scoreVal">0</span></div>
+                <div class="stat-box">DIST: <span id="distVal">0</span>m</div>
+            </div>
+            <div id="skillsHud" class="skills-hud">
+                <!-- Collected skill badges appear here -->
+            </div>
+        </div>
+
+        <!-- Non-blocking Project Milestone Popup -->
+        <div id="milestoneToast" class="milestone-toast hidden">
+            <span class="badge">PROJECT UNLOCKED</span>
+            <h3 id="milestoneTitle"></h3>
+            <p id="milestoneDesc"></p>
+            <a id="milestoneLink" href="#" target="_blank" class="toast-link hidden">Open Live Demo →</a>
+        </div>
+
+        <!-- Start Screen Overlay -->
+        <div id="startScreen" class="overlay">
+            <div class="overlay-card">
+                <p class="eyebrow">INTERACTIVE 3-LANE RUNNER</p>
+                <h1 class="neon-title">DEV RUNNER</h1>
+                <p class="subtitle">
+                    Run through my skills, dodge the 404 bugs, and unlock my real-world projects!
+                </p>
+                <div class="controls-hint">
+                    <span>⬅️ ➡️ Move</span>
+                    <span>⬆️ / Space Jump</span>
+                    <span>⬇️ Slide</span>
+                </div>
+                <div class="btn-group">
+                    <button id="startBtn" class="btn-primary">▶ START RUN</button>
+                    <button id="startClassicBtn" class="btn-secondary">View Classic Portfolio</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameOverScreen" class="overlay hidden">
+            <div class="overlay-card">
+                <p class="eyebrow error-text">SYSTEM CRASH // 404</p>
+                <h2>Run Completed!</h2>
+                <div class="final-stats">
+                    <div>Score: <strong id="finalScore">0</strong></div>
+                    <div>Distance: <strong id="finalDist">0</strong>m</div>
+                </div>
+                <div id="unlockedSummary" class="unlocked-summary"></div>
+                <div class="btn-group">
+                    <button id="restartBtn" class="btn-primary">↻ Play Again</button>
+                    <button id="gameOverPortfolioBtn" class="btn-secondary">Open Full Portfolio</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Classic Portfolio Modal (For Recruiters) -->
+        <div id="portfolioModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h2>Kiranmai | Portfolio</h2>
+                        <p class="muted">B.E./B.Tech 2026 • Software Engineer & DevOps Enthusiast • AWS Certified Cloud
+                        </p>
+                    </div>
+                    <button id="closePortfolioBtn" class="btn-close">✕ Back to Game</button>
+                </div>
+
+                <section class="modal-section">
+                    <h3>🛠 Technical Skills</h3>
+                    <div class="tag-list">
+                        <span class="tag">Java</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">C++</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">HTML / CSS / JS</span>
+                        <span class="tag">Spring & Hibernate</span>
+                        <span class="tag">.NET / ASP.NET MVC</span>
+                        <span class="tag">Git & GitHub Actions</span>
+                        <span class="tag">Docker & Kubernetes</span>
+                        <span class="tag">Jenkins & Trivy</span>
+                        <span class="tag">AWS Cloud</span>
+                        <span class="tag">Selenium & JUnit</span>
+                    </div>
+                </section>
+
+                <section class="modal-section">
+                    <h3>🚀 Featured Projects</h3>
+                    <div class="project-grid">
+                        <div class="project-card">
+                            <h4>Automated Health Check System</h4>
+                            <p>DevSecOps automation project with Bash disk-usage alerting (80% threshold), Nginx Alpine
+                                Dockerfile, GitHub Actions CI/CD, and Trivy security scanning.</p>
+                            <a href="https://github.com/23jr1a4421-kk/devops-scripting-devsecops" target="_blank">View
+                                on GitHub →</a>
+                        </div>
+                        <div class="project-card">
+                            <h4>TrustVault</h4>
+                            <p>Full-stack web application built for secure vault workflows with responsive login and
+                                user management.</p>
+                            <a href="https://trustvault-zj3c.onrender.com/login" target="_blank">Live Demo →</a>
+                        </div>
+                        <div class="project-card">
+                            <h4>Anti-Thefting Alarm</h4>
+                            <p>Security-focused engineering portfolio project designed for reliable real-time threat
+                                detection and alerting.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="modal-section">
+                    <h3>🏆 Certifications & Activities</h3>
+                    <ul class="clean-list">
+                        <li>AWS Certified Cloud (EduSkills)</li>
+                        <li>Google Developer Group (GDG) On Campus</li>
+                        <li>NPTEL — Foundations of Entrepreneurship</li>
+                        <li>Deloitte Forage — Data Analytics Job Simulation</li>
+                        <li>OfficeMaster — Power BI Workshop</li>
+                    </ul>
+                </section>
+
+                <section class="modal-section links-row">
+                    <a href="https://github.com/kiranmai286" target="_blank" class="btn-outline">GitHub
+                        (kiranmai286)</a>
+                    <a href="https://github.com/23jr1a4421-kk" target="_blank" class="btn-outline">GitHub
+                        (23jr1a4421-kk)</a>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
